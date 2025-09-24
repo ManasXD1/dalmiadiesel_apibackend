@@ -58,7 +58,7 @@ app.post('/redeem', async (req, res) => {
             return res.status(404).json({ success: false, message: 'Code not found' });
         }
         if (voucherRes.rows[0].status !== 'VALID') {
-            return res.status(400).json({ success: false, message: Code already ${voucherRes.rows[0].status.toLowerCase()} });
+            return res.status(400).json({ success: false, message: Code already ${voucherRes.rows[0].status.toLowerCase()}`});
         }
 
         // Update the voucher status to USED
@@ -84,4 +84,5 @@ app.post('/redeem', async (req, res) => {
 const PORT = 3000;
 app.listen(PORT, () => {
     console.log(Diesel Scheme API server running on port ${PORT});
+
 });
